@@ -8,14 +8,7 @@ version = "0.1.0"
 description = "A tool to analyze your Logseq graph."
 authors = [{ name = "Wonyoung Jang", email = "contact@wonyoungjang.org" }]
 requires-python = ">=3.14"
-dependencies = [
-    "colorama==0.4.6",
-    "furo==2024.8.6",
-    "iniconfig==2.1.0",
-    "packaging==25.0",
-    "pluggy==1.5.0",
-    "pyside6==6.9.0",
-]
+dependencies = []
 
 [project.urls]
 Home = "https://github.com/wonyoung-jang/logseq-analyzer"
@@ -40,6 +33,7 @@ addopts = ["--strict-markers", "--strict-config", "-ra", "-v"]
 testpaths = ["tests"]
 
 [dependency-groups]
+gui = ["pyside6"]
 dev = [
     "line-profiler>=5.0.2",
 ]

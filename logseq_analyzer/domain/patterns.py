@@ -38,10 +38,8 @@ DT_TOKEN_MAP: dict[str, str] = {
     "Z": "%z",
     "ZZ": "%z",
 }
-_SORTED_DT_TOKEN = list(DT_TOKEN_MAP.keys())
-_SORTED_DT_TOKEN.sort(key=len, reverse=True)
-DT_TOKEN_PATTERN: re.Pattern = re.compile("|".join(_SORTED_DT_TOKEN))
-DT_ORDINAL_PATTERN = re.compile(r"(?<=\d)(st|nd|rd|th)\b")
+DT_TOKEN_PATTERN: re.Pattern[str] = re.compile("|".join(sorted(DT_TOKEN_MAP.keys(), key=len, reverse=True)))
+DT_ORDINAL_PATTERN: re.Pattern[str] = re.compile(r"(?<=\d)(st|nd|rd|th)\b")
 
 
 def cljs_date_to_py(cljs_format: str) -> str:
